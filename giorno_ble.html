@@ -44,8 +44,23 @@ var $=function(i){return document.getElementById(i)},T=[['live','ค่าสด
 $('tb').innerHTML=T.map(function(t){return '<a id="t_'+t[0]+'" onclick="show(\''+t[0]+'\')">'+t[1]+'</a>'}).join('');
 function show(t){cur=t;T.forEach(function(k){$('p_'+k[0]).style.display=k[0]==t?'block':'none';$('t_'+k[0]).className=k[0]==t?'on':'';});poll();}
 function card(n,v,u,f){var b=f===undefined?'':'<i><u style="width:'+Math.max(0,Math.min(100,f*100))+'%"></u></i>';return '<div class="c"><b>'+n+'</b><span>'+v+(u?'<small>'+u+'</small>':'')+'</span>'+b+'</div>';}
+var gps={on:0,id:null,spd:null,acc:null,t:0,err:'',wl:null};
+function gpsCards(ecu){
+var b='<div class="c" style="grid-column:1/-1"><button onclick="gpsToggle()" style="margin:0">'+(gps.on?'ปิด GPS':'เปิด GPS วัดความเร็ว')+'</button>'+(gps.err?'<small style="display:block;margin-top:6px;color:#ff6a1a">'+gps.err+'</small>':'')+'</div>';
+if(!gps.on)return b;
+var fresh=gps.spd!==null&&Date.now()-gps.t<5000,g=fresh?gps.spd:null;
+var r=(g!==null&&g>=15&&ecu>0)?(ecu/g):null;
+return card('GPS SPEED',g===null?'--':Math.round(g),'km/h',g===null?0:g/160)+card('ความคลาดเคลื่อน GPS',gps.acc===null?'--':'±'+Math.round(gps.acc),'m')+
+card('ECU ÷ GPS',r===null?'--':r.toFixed(3),'',r===null?0:Math.min(1,r/1.3))+
+card('ส่วนต่าง',r===null?'--':((ecu-g)>=0?'+':'')+Math.round(ecu-g),'km/h')+b;}
+function gpsToggle(){if(gps.on){gps.on=0;if(gps.id!==null)navigator.geolocation.clearWatch(gps.id);gps.id=null;gps.spd=null;if(gps.wl){try{gps.wl.release();}catch(e){}gps.wl=null;}gps.err='';return;}
+if(!navigator.geolocation){gps.err='เบราว์เซอร์นี้ไม่รองรับ GPS';return;}
+gps.on=1;gps.err='';
+gps.id=navigator.geolocation.watchPosition(function(p){gps.err='';gps.acc=p.coords.accuracy;gps.spd=p.coords.speed===null?null:p.coords.speed*3.6;gps.t=Date.now();},
+function(e){gps.err=e.code==1?'ไม่ได้รับอนุญาตใช้ตำแหน่ง (เปิดในตั้งค่าเบราว์เซอร์/มือถือ)':'หาสัญญาณ GPS ไม่ได้';},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){gps.wl=w;}).catch(function(){});}catch(e){}}
 function showLive(j,fromLive){if(fromLive&&cur!='live')return;if(!fromLive&&cur=='live')return;
-if(cur=='live'){$('lv').innerHTML=card('RPM',j.rpm,'rpm',j.rpm/12000)+card('SPEED',j.spd,'km/h',j.spd/160)+card('TPS',j.tps,'%',j.tps/100)+card('ECT',j.ect,'°C',j.ect/120)+card('BATT',j.bat,'V',j.bat/16)+card('INJ',j.inj,'ms',j.inj/6)+card('O2',j.o2,'V',j.o2/1)+card('AFR',j.afr||'--','',(j.afr||0)/20);
+if(cur=='live'){$('lv').innerHTML=card('RPM',j.rpm,'rpm',j.rpm/12000)+card('SPEED',j.spd,'km/h',j.spd/160)+card('TPS',j.tps,'%',j.tps/100)+card('ECT',j.ect,'°C',j.ect/120)+card('BATT',j.bat,'V',j.bat/16)+card('INJ',j.inj,'ms',j.inj/6)+card('O2',j.o2,'V',j.o2/1)+card('AFR',j.afr||'--','',(j.afr||0)/20)+gpsCards(j.spd);
 $('st').innerText=(authed?'ปลดล็อกแล้ว • ':'ดูอย่างเดียว • ')+(j.c?'เชื่อมต่อ ECU แล้ว':'ยังไม่เชื่อมต่อ ECU');}
 else $('al').innerHTML=j.all.map(function(a){return card(a[0],a[1]);}).join('');}
 function C(m,v){if(v<=0)return '#1c2230';if(m==0)return v<120?'#3a9bff':v<135?'#22d04c':v<=155?'#ffd000':'#ff2a2a';return v<100?'#3a9bff':v<200?'#22d04c':v<=350?'#ffd000':'#ff2a2a';}
