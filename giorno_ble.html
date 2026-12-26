@@ -1,11 +1,11 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Giorno Dash BLE</title>
-<meta name="claude:search" content="Dark dashboard web app for a Honda motorcycle ECU gauge over Bluetooth LE. Shows live engine data, GPS 0-100 and quarter-mile timing, 25 by 25 AFR and injection maps with a 3D view, firmware update and boot image upload. Styled like an ECU tuning workbench with a left sidebar and yellow accents.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<meta name="claude:search" content="Dark dashboard web app for a Honda motorcycle ECU gauge over Bluetooth LE. Shows live engine data, GPS 0-100 and quarter-mile timing, 25 by 25 AFR and injection maps with a 3D view, firmware update and boot image upload. Styled like a racing ECU flash tool: near-black with red and orange accents.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,400;0,600;1,600;1,700;1,800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0d0f;--sb:#111113;--pn:#161618;--ln:#26262a;--tx:#f2f2f3;--mu:#8d8e94;--ac:#f6c84c;--ac2:#fbd34d}
+:root{--bg:#09090a;--sb:#0b0b0c;--pn:#101011;--ln:#2a1d1d;--tx:#f4f2f1;--mu:#8e8a89;--ac:#e5231a;--ac2:#ff5a1f;--gr:linear-gradient(90deg,#d81b12,#ff5a1f 60%,#f58a0a)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:"Anuphan","Noto Sans Thai","Sarabun",system-ui,"Segoe UI",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Kanit","Noto Sans Thai","Sarabun",system-ui,"Segoe UI",Arial,sans-serif}
 code,.mono,table.m,.c small,#hk,#dn{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
 #app{display:flex;min-height:100vh}
 #sb{width:245px;flex:none;background:var(--sb);border-right:1px solid var(--ln);padding:22px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
@@ -14,7 +14,7 @@ code,.mono,table.m,.c small,#hk,#dn{font-family:"JetBrains Mono",ui-monospace,Me
 .brand b{display:block;font-size:20px;letter-spacing:.5px}.brand small{font-size:10px;letter-spacing:2px;color:var(--mu);font-family:"JetBrains Mono",monospace}
 #nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid transparent;border-radius:10px;color:var(--mu);cursor:pointer;margin-bottom:6px}
 #nav a span b{display:block;font-size:16px;color:#d8d8dc;font-weight:600}#nav a span small{font-size:12px;color:var(--mu)}#nav a em{display:none}
-#nav a.on{border-color:var(--ac);background:rgba(246,200,76,.10);color:var(--ac)}#nav a.on span b{color:var(--ac2)}
+#nav a.on{border-color:var(--ac);background:rgba(229,35,26,.14);color:var(--ac)}#nav a.on span b{color:var(--ac2)}
 .sfoot{margin-top:auto;font-size:12px;color:var(--mu);padding-top:14px;border-top:1px solid var(--ln)}
 main{flex:1;min-width:0}
 #top{height:68px;border-bottom:1px solid var(--ln);display:flex;align-items:center;gap:10px;padding:0 28px;font-size:13px;color:var(--mu)}
@@ -46,6 +46,39 @@ table.m td.h{color:var(--mu);background:none;width:40px}table.m td.cur{outline:2
 #ov{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
 #ov .logo{margin-bottom:12px;width:56px;height:56px}#ov h1{margin:0 0 4px;letter-spacing:1px}#ov p{color:var(--mu);font-size:13px;max-width:340px}
 #ov input{width:min(300px,100%);text-align:center;margin:12px 0 8px}
+#lgl{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:8px;font-style:italic;font-weight:700;letter-spacing:.1em;font-size:12px}#lgl i{font-weight:400;font-size:10px;color:#8e8a89;letter-spacing:0}#lgl b{font-size:18px;color:#fff;margin-left:4px;font-family:"JetBrains Mono",monospace}
+/* ---- ธีมแข่ง: ดำ + แดง/ส้ม ---- */
+body{background:var(--bg) radial-gradient(900px 500px at 100% 100%,rgba(229,35,26,.10),transparent 60%) fixed}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;background:conic-gradient(#fff 25%,transparent 0 50%,#fff 0 75%,transparent 0) 0 0/90px 90px;-webkit-mask-image:linear-gradient(160deg,transparent 45%,#000);mask-image:linear-gradient(160deg,transparent 45%,#000)}
+#ht,.brand b,.panel h3,#nav a span b,#nav a em,.c b,#hk,button,.lg span{font-style:italic;letter-spacing:.04em}
+#ht{font-weight:800;text-transform:uppercase;letter-spacing:.03em}
+#hk{color:var(--ac2);text-transform:uppercase;letter-spacing:.22em;font-style:normal}
+.c b,#hk,.lb{text-transform:uppercase;letter-spacing:.14em}.c b{font-size:12px;color:#a9a3a2;font-weight:700}
+.c span{font-style:italic;font-weight:800;letter-spacing:.01em}
+.logo{background:var(--gr);color:#fff;box-shadow:0 0 18px rgba(229,35,26,.45)}
+.brand b{font-weight:800;text-transform:uppercase}
+#sb{background:linear-gradient(180deg,#0e0b0b,#080808)}
+#nav a{border-radius:6px}
+#nav a.on{border-color:rgba(229,35,26,.55);box-shadow:inset 3px 0 0 var(--ac),0 0 16px rgba(229,35,26,.12)}#nav a.on span b{color:#ff4b2b}#nav a.on svg{color:#ff4b2b}
+#top{background:rgba(9,9,10,.8);box-shadow:0 1px 0 rgba(229,35,26,.35)}
+#dot.on{background:#3ddc84}
+#ts{font-style:italic;font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+#dot.on+#ts{background:var(--ac);color:#fff;padding:4px 14px;transform:skewX(-14deg);box-shadow:0 0 12px rgba(229,35,26,.4)}
+.c{background:linear-gradient(180deg,#141213,#0d0d0e);border-color:#2b1e1e;border-radius:14px;position:relative;overflow:hidden}
+.c:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gr);opacity:.85}
+.panel{background:linear-gradient(180deg,#141213,#0d0d0e);border-color:#2b1e1e;border-radius:14px}.panel h3{text-transform:uppercase;font-weight:800;letter-spacing:.08em}
+.note{background:#2a0e0a;border-color:#5e2018;color:#ff9c86;border-radius:10px}
+button{background:#141112;border-color:#3a2626;border-radius:10px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;font-size:13px}
+button:hover{border-color:var(--ac2);color:#fff}
+button.pri{background:var(--gr);color:#fff;border:0;box-shadow:0 6px 22px rgba(255,70,20,.28)}
+button.pri:hover{filter:brightness(1.1)}
+select,input{background:#0c0b0c;border-color:#3a2626}select:focus,input:focus{outline:0;border-color:var(--ac2)}
+table.m td.cur{outline-color:#fff;box-shadow:0 0 8px #ff5a1f}
+#pp{background:var(--gr)}#bb{border-color:#3a2626}
+.w,.kw canvas{border-color:#2b1e1e}
+#ov{background:radial-gradient(700px 400px at 50% 100%,rgba(229,35,26,.16),#09090a 70%)}
+#ov h1{font-style:italic;text-transform:uppercase;font-weight:800}
+@media(max-width:899px){#sb{background:#0b0909}#nav a.on{box-shadow:inset 0 -3px 0 var(--ac)}}
 @media(max-width:899px){
  #sb{position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;height:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom));flex-direction:row;border-right:0;border-top:1px solid var(--ln);z-index:9}
  .brand,.sfoot{display:none}#nav{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;width:100%}
@@ -70,7 +103,7 @@ table.m td.h{color:var(--mu);background:none;width:40px}table.m td.cur{outline:2
 <div id="nav"></div><div class="sfoot">ข้อมูลไม่ผ่านอินเทอร์เน็ต ส่งตรงบอร์ด ↔ มือถือ ผ่าน BLE</div></aside>
 <main><div id="top"><span id="dot"></span><span id="ts">ยังไม่เชื่อมต่อ</span><span id="dn"></span><span class="sp"></span><button id="dc" onclick="disc()" style="display:none">ตัดการเชื่อมต่อ</button></div>
 <div id="pg_wrap"><div id="hk"></div><h1 id="ht"></h1><p id="hs"></p>
-<div id="p_live" class="p"><div class="g" id="lv"></div><p id="st" class="note"></p></div>
+<div id="p_live" class="p"><div class="g" id="lv"></div><div class="panel" id="lgw" style="padding:12px 14px;margin-top:12px"><div id="lgl" class="lgl"></div><canvas id="lg" style="width:100%;height:230px;display:block"></canvas></div><p id="st" class="note"></p></div>
 <div id="p_perf" class="p"><div class="g" id="pf"></div>
 <div class="bar"><button class="pri" onclick="gpsToggle();pfDraw()" id="pg">เปิด GPS</button><button onclick="pfReset()">รีเซ็ต</button>
 <select id="ps" onchange="pfSrc()"><option value="gps">ความเร็วจาก GPS</option><option value="ecu">ความเร็วจาก ECU (5 ครั้ง/วินาที)</option></select>
@@ -107,7 +140,7 @@ function pfSrc(){pf.src=$('ps').value;pfReset();}
 function pfReset(){pf.st='ready';pf.res={};pf.d=0;pf.pt=0;pf.pv=0;pf.t0=0;pfDraw();}
 function pfFeed(t,v){pf.v=v;pf.vt=t;var TH=2;
 if(pf.st=='ready'){if(v<TH){pf.pt=t;pf.pv=v;return;}
- if(pf.pt){var sl=(v-pf.pv)/((t-pf.pt)/1000);var t0=sl>0?t-v/sl*1000:pf.pt;pf.t0=Math.max(pf.pt,Math.min(t,t0));}else pf.t0=t;
+ if(pf.pt){var sl=(v-pf.pv)/((t-pf.pt)/1000);var t0=sl>0?t-v/sl*1000:pf.pt;pf.t0=Math.max(pf.pt-1000,Math.min(t,t0));}else pf.t0=t;
  pf.st='run';pf.d=0;pf.res={};pf.pt=pf.t0;pf.pv=0;pf.idle=0;}
 if(pf.st=='run'){var dt=(t-pf.pt)/1000;if(dt<=0)return;var v0=pf.pv/3.6,v1=v/3.6,a=(v1-v0)/dt,d0=pf.d,i;
  var dd=(v0+v1)/2*dt;
@@ -129,9 +162,13 @@ $('pf').innerHTML=card('SPEED '+(pf.src=='gps'?'GPS':'ECU'),sp===null?'--':Math.
 var h='<div class="g">';PF_T.forEach(function(m){var r=pf.res[m[0]];h+=card(m[1],r?r.t.toFixed(2):'--',r?'วินาที':'',r?1:0)+(m[0].charAt(0)=='d'&&r?'':'');});
 h+='</div><div class="g" style="margin-top:8px">';PF_T.forEach(function(m){var r=pf.res[m[0]];if(m[0].charAt(0)=='d'&&r)h+=card('ความเร็วที่ '+m[1].split(' ')[0]+' ม.',Math.round(r.v),'km/h');});
 $('pt').innerHTML=h+'</div>';}
+var gpsTx=0;
+function gpsSend(p){if(!ch.cmd||busy||gpsTx)return;var sp=p.coords.speed===null?65535:Math.max(0,Math.min(65534,Math.round(p.coords.speed*36))),
+age=Math.max(0,Math.min(5000,Date.now()-(p.timestamp||Date.now()))),ac=Math.max(0,Math.min(255,Math.round(p.coords.accuracy||0)));
+gpsTx=1;cmd([0x40,sp&255,sp>>8,age&255,age>>8,ac]).catch(function(){}).then(function(){gpsTx=0;});}
 var gps={on:0,id:null,spd:null,acc:null,t:0,err:'',wl:null};
 function gpsCards(ecu){
-var b='<div class="c" style="grid-column:1/-1"><button onclick="gpsToggle()" style="margin:0">'+(gps.on?'ปิด GPS':'เปิด GPS วัดความเร็ว')+'</button>'+(gps.err?'<small style="display:block;margin-top:6px;color:#ff6a1a">'+gps.err+'</small>':'')+'</div>';
+var b='<div class="c" style="grid-column:1/-1"><button onclick="gpsToggle()" style="margin:0">'+(gps.on?'ปิด GPS':'เปิด GPS วัดความเร็ว')+'</button>'+(gps.on?'<small style="display:block;margin-top:6px">กำลังส่งความเร็ว GPS ไปแสดงที่จอบอร์ด (หน้า GPS TIMER) — เปิดหน้านี้ค้างไว้</small>':'')+(gps.err?'<small style="display:block;margin-top:6px;color:#ff6a1a">'+gps.err+'</small>':'')+'</div>';
 if(!gps.on)return b;
 var fresh=gps.spd!==null&&Date.now()-gps.t<5000,g=fresh?gps.spd:null;
 var r=(g!==null&&g>=15&&ecu>0)?(ecu/g):null;
@@ -141,12 +178,28 @@ card('ส่วนต่าง',r===null?'--':((ecu-g)>=0?'+':'')+Math.round(ecu
 function gpsToggle(){if(gps.on){gps.on=0;if(gps.id!==null)navigator.geolocation.clearWatch(gps.id);gps.id=null;gps.spd=null;if(gps.wl){try{gps.wl.release();}catch(e){}gps.wl=null;}gps.err='';return;}
 if(!navigator.geolocation){gps.err='เบราว์เซอร์นี้ไม่รองรับ GPS';return;}
 gps.on=1;gps.err='';
-gps.id=navigator.geolocation.watchPosition(function(p){gps.err='';gps.acc=p.coords.accuracy;gps.spd=p.coords.speed===null?null:p.coords.speed*3.6;gps.t=Date.now();if(pf.src=='gps')pfFeed(p.timestamp||Date.now(),gps.spd||0);pfDraw();},
+gps.id=navigator.geolocation.watchPosition(function(p){gps.err='';gps.acc=p.coords.accuracy;gps.spd=p.coords.speed===null?null:p.coords.speed*3.6;gps.t=Date.now();if(pf.src=='gps')pfFeed(p.timestamp||Date.now(),gps.spd||0);pfDraw();gpsSend(p);},
 function(e){gps.err=e.code==1?'ไม่ได้รับอนุญาตใช้ตำแหน่ง (เปิดในตั้งค่าเบราว์เซอร์/มือถือ)':'หาสัญญาณ GPS ไม่ได้';},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
 try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){gps.wl=w;}).catch(function(){});}catch(e){}}
 setInterval(function(){if(cur=='perf')pfDraw();},500);
-function showLive(j,fromLive){if(fromLive&&cur!='live')return;if(!fromLive&&cur=='live')return;
-if(cur=='live'){$('lv').innerHTML=card('RPM',j.rpm,'rpm',j.rpm/12000)+card('SPEED',j.spd,'km/h',j.spd/160)+card('TPS',j.tps,'%',j.tps/100)+card('ECT',j.ect,'°C',j.ect/120)+card('BATT',j.bat,'V',j.bat/16)+card('INJ',j.inj,'ms',j.inj/6)+card('O2',j.o2,'V',j.o2/1)+card('AFR',j.afr||'--','',(j.afr||0)/20)+gpsCards(j.spd);
+var HIST=[],HMAX=300;
+function lgDraw(){var cv=$('lg');if(!cv||!cv.clientWidth)return;var dp=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;if(cv.width!=W*dp)cv.width=W*dp;if(cv.height!=H*dp)cv.height=H*dp;
+var x=cv.getContext('2d'),L=44,R=40,T=22,B=8,PW=W-L-R,PH=H-T-B;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);x.fillStyle='#0b0a0b';x.fillRect(L,T,PW,PH);
+x.strokeStyle='#2a1d1d';x.lineWidth=1;x.font='11px JetBrains Mono,monospace';
+for(var g=0;g<=4;g++){var y=T+PH*g/4;x.strokeStyle='#2a1d1d';x.beginPath();x.moveTo(L,y);x.lineTo(L+PW,y);x.stroke();
+ x.textBaseline='middle';x.fillStyle='#38b6ff';x.textAlign='right';x.fillText(Math.round(12000*(1-g/4)/1000)+'k',L-6,y);
+ x.fillStyle='#ffd84a';x.textAlign='left';x.fillText(Math.round(100*(1-g/4))+'%',L+PW+6,y);}
+for(var g=1;g<6;g++){var xx=L+PW*g/6;x.strokeStyle='#2a1d1d';x.beginPath();x.moveTo(xx,T);x.lineTo(xx,T+PH);x.stroke();}
+x.fillStyle='#38b6ff';x.textAlign='left';x.textBaseline='top';x.fillText('RPM',2,0);x.fillStyle='#ffd84a';x.textAlign='right';x.fillText('TPS',W-2,0);
+var S=[{k:0,c:'#38b6ff',mn:0,mx:12000,n:'RPM',u:''},{k:3,c:'#ffd84a',mn:0,mx:100,n:'TPS',u:' %'},{k:1,c:'#3ddc84',mn:10,mx:20,n:'AFR',u:'',r:' (10–20)'},{k:2,c:'#ff8a1a',mn:0,mx:6,n:'INJ',u:' ms',r:' (0–6)'}],n=HIST.length,l='';
+x.save();x.beginPath();x.rect(L,T,PW,PH);x.clip();
+S.forEach(function(s){x.strokeStyle=s.c;x.lineWidth=2;x.lineJoin='round';x.beginPath();
+for(var i=0;i<n;i++){var v=HIST[i][s.k],xx=L+PW-(n-1-i)*PW/(HMAX-1),yy=T+PH*(1-Math.max(0,Math.min(1,(v-s.mn)/(s.mx-s.mn))));if(i)x.lineTo(xx,yy);else x.moveTo(xx,yy);}x.stroke();});
+x.restore();
+S.forEach(function(s){var last=n?HIST[n-1][s.k]:0;l+='<span style="color:'+s.c+'">'+s.n+' <b>'+(n?(s.k==0?Math.round(last):s.k==3?Math.round(last):s.k==1?last.toFixed(1):last.toFixed(2)):'--')+s.u+'</b>'+(s.r?'<i>'+s.r+'</i>':'')+'</span>';});
+$('lgl').innerHTML=l;}
+function showLive(j,fromLive){if(fromLive){HIST.push([+j.rpm||0,+j.afr||0,+j.inj||0,+j.tps||0]);if(HIST.length>HMAX)HIST.shift();if(cur=='live')lgDraw();}if(fromLive&&cur!='live')return;if(!fromLive&&cur=='live')return;
+if(cur=='live'){$('lv').innerHTML=card('RPM',j.rpm,'rpm',j.rpm/12000)+card('SPEED',j.spd,'km/h',j.spd/160)+card('TPS',j.tps,'%',j.tps/100)+card('ECT',j.ect,'°C',j.ect/120)+card('BATT',j.bat,'V',j.bat/16)+card('INJ',j.inj,'ms',j.inj/6)+card('O2',j.o2,'V',j.o2/1)+card('AFR',j.afr||'--','',(j.afr||0)/20)+'';
 $('st').innerText=(authed?'ปลดล็อกแล้ว • ':'ดูอย่างเดียว • ')+(j.c?'เชื่อมต่อ ECU แล้ว':'ยังไม่เชื่อมต่อ ECU');}
 else $('al').innerHTML=j.all.map(function(a){return card(a[0],a[1]);}).join('');}
 function C(m,v){if(v<=0)return '#1c2230';if(m==0)return v<120?'#3a9bff':v<135?'#22d04c':v<=155?'#ffd000':'#ff2a2a';return v<100?'#3a9bff':v<200?'#22d04c':v<=350?'#ffd000':'#ff2a2a';}
