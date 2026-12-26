@@ -199,7 +199,7 @@ x.restore();
 S.forEach(function(s){var last=n?HIST[n-1][s.k]:0;l+='<span style="color:'+s.c+'">'+s.n+' <b>'+(n?(s.k==0?Math.round(last):s.k==3?Math.round(last):s.k==1?last.toFixed(1):last.toFixed(2)):'--')+s.u+'</b>'+(s.r?'<i>'+s.r+'</i>':'')+'</span>';});
 $('lgl').innerHTML=l;}
 function showLive(j,fromLive){if(fromLive){HIST.push([+j.rpm||0,+j.afr||0,+j.inj||0,+j.tps||0]);if(HIST.length>HMAX)HIST.shift();if(cur=='live')lgDraw();}if(fromLive&&cur!='live')return;if(!fromLive&&cur=='live')return;
-if(cur=='live'){$('lv').innerHTML=card('RPM',j.rpm,'rpm',j.rpm/12000)+card('SPEED',j.spd,'km/h',j.spd/160)+card('TPS',j.tps,'%',j.tps/100)+card('ECT',j.ect,'°C',j.ect/120)+card('BATT',j.bat,'V',j.bat/16)+card('INJ',j.inj,'ms',j.inj/6)+card('O2',j.o2,'V',j.o2/1)+card('AFR',j.afr||'--','',(j.afr||0)/20)+'';
+if(cur=='live'){$('lv').innerHTML=card('RPM',j.rpm,'rpm',j.rpm/12000)+card('SPEED',j.spd,'km/h',j.spd/160)+card('TPS',j.tps,'%',j.tps/100)+card('ECT',j.ect,'°C',j.ect/120)+card('IAT',j.iat==127?'--':j.iat,'°C',j.iat==127?0:j.iat/80)+card('IGN',j.ign==null?'--':j.ign,'°',j.ign==null?0:j.ign/50)+card('BATT',j.bat,'V',j.bat/16)+card('INJ',j.inj,'ms',j.inj/6)+card('O2',j.o2,'V',j.o2/1)+card('AFR',j.afr||'--','',(j.afr||0)/20)+'';
 $('st').innerText=(authed?'ปลดล็อกแล้ว • ':'ดูอย่างเดียว • ')+(j.c?'เชื่อมต่อ ECU แล้ว':'ยังไม่เชื่อมต่อ ECU');}
 else $('al').innerHTML=j.all.map(function(a){return card(a[0],a[1]);}).join('');}
 function C(m,v){if(v<=0)return '#1c2230';if(m==0)return v<120?'#3a9bff':v<135?'#22d04c':v<=155?'#ffd000':'#ff2a2a';return v<100?'#3a9bff':v<200?'#22d04c':v<=350?'#ffd000':'#ff2a2a';}
@@ -268,7 +268,7 @@ $('ov').style.display='none';setStat(1);$('st').innerText=authed?'เชื่�
 }catch(e){$('cs').innerText='เชื่อมต่อไม่สำเร็จ: '+(e.message||e);}}
 function onDisc(){setStat(0);ch={};authed=false;busy=0;$('ov').style.display='flex';$('cs').innerText='การเชื่อมต่อหลุด กดเชื่อมต่อใหม่';}
 function onLive(e){var v=e.target.value,u=function(o){return v.getUint16(o,true)},i8=function(o){return v.getInt8(o)};
-var o={c:v.getUint8(16)&1,rpm:u(0),spd:u(2),tps:(u(4)/10).toFixed(1),ect:v.getInt16(6,true),bat:(u(8)/100).toFixed(1),inj:(u(10)/100).toFixed(2),o2:(u(12)/100).toFixed(2),afr:u(14)?(u(14)/10).toFixed(1):0,all:[]};LV=o;if(pf.src=='ecu')pfFeed(Date.now(),o.spd*(parseFloat($('pk').value)||1));pfDraw();showLive(o,1);}
+var o={c:v.getUint8(16)&1,ign:(v.getUint8(16)>>1)==127?null:(v.getUint8(16)>>1)-16,rpm:u(0),spd:u(2),tps:(u(4)/10).toFixed(1),ect:v.getInt16(6,true),bat:(u(8)/100).toFixed(1),inj:(u(10)/100).toFixed(2),o2:(u(12)/100).toFixed(2),afr:u(14)?(u(14)/10).toFixed(1):0,iat:v.getInt8(19),all:[]};LV=o;if(pf.src=='ecu')pfFeed(Date.now(),o.spd*(parseFloat($('pk').value)||1));pfDraw();showLive(o,1);}
 function onEvt(e){var v=e.target.value,t=v.getUint8(0),i;
 if(t==77){for(i=1;i<v.byteLength;i++)mapBuf.push(v.getUint8(i));
 if(mapBuf.length>=628){var b=mapBuf.slice(0,628),m=b[0],cr=(b[1]<<24)>>24,ck=(b[2]<<24)>>24,a=[cr,ck];mapBuf=[];mapBusy=0;
