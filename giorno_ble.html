@@ -132,7 +132,7 @@ var $=function(i){return document.getElementById(i)},T=[
 ['img','รูปเปิดตัว','Boot Image','รูปเปิด','M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M8 9h.01','BOOT IMAGE / BLE','รูปหน้าเปิดตัว','เปลี่ยนรูปที่แสดงตอนเปิดบอร์ด (JPEG 320×240)']],cur='live',busy=0;
 function ico(d){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';}
 $('nav').innerHTML=T.map(function(t){return '<a id="t_'+t[0]+'" onclick="show(\''+t[0]+'\')">'+ico(t[4])+'<span><b>'+t[1]+'</b><small>'+t[2]+'</small></span><em>'+t[3]+'</em></a>'}).join('');
-function show(t){cur=t;T.forEach(function(k){$('p_'+k[0]).style.display=k[0]==t?'block':'none';$('t_'+k[0]).className=k[0]==t?'on':'';if(k[0]==t){$('hk').innerText=k[5];$('ht').innerText=k[6];$('hs').innerText=k[7];}});poll();window.scrollTo(0,0);}
+function show(t){cur=t;if(t=='set')cfgDraw();T.forEach(function(k){$('p_'+k[0]).style.display=k[0]==t?'block':'none';$('t_'+k[0]).className=k[0]==t?'on':'';if(k[0]==t){$('hk').innerText=k[5];$('ht').innerText=k[6];$('hs').innerText=k[7];}});poll();window.scrollTo(0,0);}
 function setStat(on){$('dot').className=on?'on':'';$('ts').innerText=on?'เชื่อมต่อแล้ว':'ยังไม่เชื่อมต่อ';$('dn').innerText=on&&dev?dev.name||'Giorno-Dash':'';$('dc').style.display=on?'':'none';}
 function disc(){try{if(dev&&dev.gatt.connected)dev.gatt.disconnect();}catch(e){}}
 function card(n,v,u,f){var b=f===undefined?'':'<i><u style="width:'+Math.max(0,Math.min(100,f*100))+'%"></u></i>';return '<div class="c"><b>'+n+'</b><span>'+v+(u?'<small>'+u+'</small>':'')+'</span>'+b+'</div>';}
@@ -271,7 +271,7 @@ var p=$('pin').value;authed=false;
 if(p){var w=waitEvt(0,[2,3],4000);await cmd([5].concat(Array.from(new TextEncoder().encode(p))));
 try{var r=await w;authed=r.st==2;}catch(e){}
 try{localStorage.setItem('gpin',p);}catch(e){}}
-$('ov').style.display='none';setStat(1);cmd([0x51]).catch(function(){});$('st').innerText=authed?'เชื่อมต่อแล้ว (ปลดล็อกแล้ว)':'เชื่อมต่อแล้ว (ดูอย่างเดียว ใส่ PIN เพื่อสั่งอัพเดต)';
+$('ov').style.display='none';setStat(1);CF=null;cfgDraw();cmd([0x51]).catch(function(){});setTimeout(function(){if(!CF&&ch.cmd){cfgDraw();cfgMsg('บอร์ดไม่ส่งค่าตั้งค่ากลับมา = เฟิร์มแวร์บนบอร์ดยังเป็นเวอร์ชันเก่า ต้องแฟลช giorno_o2_grape.ino + ble_app.h ล่าสุดก่อน',1);}},3000);$('st').innerText=authed?'เชื่อมต่อแล้ว (ปลดล็อกแล้ว)':'เชื่อมต่อแล้ว (ดูอย่างเดียว ใส่ PIN เพื่อสั่งอัพเดต)';
 }catch(e){$('cs').innerText='เชื่อมต่อไม่สำเร็จ: '+(e.message||e);}}
 function onDisc(){setStat(0);ch={};authed=false;busy=0;$('ov').style.display='flex';$('cs').innerText='การเชื่อมต่อหลุด กดเชื่อมต่อใหม่';}
 function onLive(e){var v=e.target.value,u=function(o){return v.getUint16(o,true)},i8=function(o){return v.getInt8(o)};
