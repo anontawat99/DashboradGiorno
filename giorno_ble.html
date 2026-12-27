@@ -94,7 +94,7 @@ table.m td.cur{outline-color:#fff;box-shadow:0 0 8px #ff5a1f}
  .g{grid-template-columns:repeat(4,1fr);gap:8px}.c{padding:8px 12px 10px}.c b{font-size:12px}.c span{font-size:24px;margin-top:2px}
  #ov{padding:8px}#ov .logo{display:none}#ov h1{font-size:20px;margin:4px 0}
 }
-</style></head><body>
+.sr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #2b1e1e}.sr b{font-size:15px;min-width:120px}.sb{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sv{min-width:64px;text-align:center;font-family:'JetBrains Mono',monospace;font-weight:700}</style></head><body>
 <div id="ov"><div class="logo"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h1>GIORNO DASH</h1><p>เชื่อมต่อบอร์ดผ่าน Bluetooth (BLE)</p>
 <input id="pin" type="password" inputmode="numeric" placeholder="PIN (ไว้สั่งอัพเดต/อัพรูป/ล้างตาราง)">
 <button class="pri" onclick="conn()">เชื่อมต่อ</button><p id="cs"></p>
@@ -112,6 +112,7 @@ table.m td.cur{outline-color:#fff;box-shadow:0 0 8px #ff5a1f}
 <div id="p_all" class="p"><div class="g" id="al"></div></div>
 <div id="p_afr" class="p"><div class="lg"><span style="background:#3a9bff">&lt;12</span><span style="background:#22d04c">12-13.5</span><span style="background:#ffd000">13.5-15.5</span><span style="background:#ff2a2a">&gt;15.5</span></div><p class="note">แกนนอน = TPS % / แกนตั้ง = RPM (ตาราง 25x25 เก็บแยกจากตารางบนจอ)</p><div class="bar"><button class="b3 pri" onclick="t3()">กราฟ 3D</button><button onclick="clr()">ล้างตาราง</button></div><div class="w" id="m_afr"></div><div id="k_afr" class="kw"><canvas id="cv_afr" width="640" height="440"></canvas><div class="kc"><button onclick="r3(-15,0,0)">◄</button><button onclick="r3(15,0,0)">►</button><button onclick="r3(0,6,0)">▲</button><button onclick="r3(0,-6,0)">▼</button><button onclick="r3(0,0,1.2)">＋</button><button onclick="r3(0,0,0.83)">－</button><button onclick="r3(0,0,0)">⟲</button></div></div></div>
 <div id="p_inj" class="p"><div class="lg"><span style="background:#3a9bff">&lt;1</span><span style="background:#22d04c">1-2</span><span style="background:#ffd000">2-3.5</span><span style="background:#ff2a2a">&gt;3.5</span><span style="background:#888">ms</span></div><p class="note">แกนนอน = TPS % / แกนตั้ง = RPM</p><div class="bar"><button class="b3 pri" onclick="t3()">กราฟ 3D</button><button onclick="clr()">ล้างตาราง</button></div><div class="w" id="m_inj"></div><div id="k_inj" class="kw"><canvas id="cv_inj" width="640" height="440"></canvas><div class="kc"><button onclick="r3(-15,0,0)">◄</button><button onclick="r3(15,0,0)">►</button><button onclick="r3(0,6,0)">▲</button><button onclick="r3(0,-6,0)">▼</button><button onclick="r3(0,0,1.2)">＋</button><button onclick="r3(0,0,0.83)">－</button><button onclick="r3(0,0,0)">⟲</button></div></div></div>
+<div id="p_set" class="p"><div class="panel"><h3>ตั้งค่า</h3><div id="sg"></div><p class="note" id="ss">ต่อบอร์ดแล้วค่าจะแสดงที่นี่ ต้องใส่ PIN ถึงจะเปลี่ยนได้</p></div></div>
 <div id="p_upd" class="p"><div class="panel"><h3>เลือกไฟล์ .bin</h3><input type="file" id="ff" accept=".bin"><br><button class="pri" onclick="go()">อัพโหลดไฟล์นี้</button>
 <div id="bb"><div id="pp"></div></div><p id="us"></p></div><p class="note">ส่งผ่าน BLE ช้ากว่า Wi-Fi (ไฟล์ ~1 MB ใช้เวลาหลายนาที) ห้ามปิดหน้านี้/ปิดจอระหว่างส่ง บอร์ดหยุดอ่าน ECU และรีสตาร์ทเองเมื่อเสร็จ</p></div>
 <div id="p_img" class="p"><div class="panel"><h3>เลือกรูป</h3><input type="file" id="fi" accept="image/*"><br>
@@ -126,6 +127,7 @@ var $=function(i){return document.getElementById(i)},T=[
 ['all','ข้อมูลทั้งหมด','All Data','ทั้งหมด','M4 6h16M4 12h16M4 18h16','ALL DATA / ECU','ข้อมูลทั้งหมด','ทุกค่าที่อ่านได้จาก ECU (เหมือนหน้า All data บนจอ)'],
 ['afr','ตาราง AFR','AFR Map 25×25','AFR','M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18','CALIBRATION / AFR','ตาราง AFR 25 × 25','AFR ประมาณจากเซ็นเซอร์ O2 แยกตาม TPS และรอบเครื่อง บันทึกต่อเนื่องแม้ดับเครื่อง'],
 ['inj','ตาราง INJ','Injection Map 25×25','INJ','M3 3h18v18H3zM3 9h18M3 15h18M9 3v18M15 3v18','CALIBRATION / INJECTOR','ตาราง INJ 25 × 25','ระยะเวลาหัวฉีด (ms) แยกตาม TPS และรอบเครื่อง'],
+['set','ตั้งค่า','Settings','ตั้งค่า','M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2-1-2-4-2 1a7 7 0 0 0-2-1l-1-2H10L9 7a7 7 0 0 0-2 1L5 7 3 11l2 1v2l-2 1 2 4 2-1a7 7 0 0 0 2 1l1 2h4l1-2a7 7 0 0 0 2-1l2 1 2-4-2-1z','SETTINGS / ESP32','ตั้งค่า','ตั้งค่าเหมือนบนจอ ESP32 เปลี่ยนแล้วจอเปลี่ยนตามทันที (ต้องใส่ PIN)'],
 ['upd','อัพเดตเฟิร์มแวร์','Firmware OTA','อัพเดต','M12 16V4M7 9l5-5 5 5M4 20h16','FIRMWARE / BLE','อัพเดตเฟิร์มแวร์','ส่งไฟล์ .bin เข้าบอร์ดผ่าน BLE (ต้องใส่ PIN)'],
 ['img','รูปเปิดตัว','Boot Image','รูปเปิด','M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 6M8 9h.01','BOOT IMAGE / BLE','รูปหน้าเปิดตัว','เปลี่ยนรูปที่แสดงตอนเปิดบอร์ด (JPEG 320×240)']],cur='live',busy=0;
 function ico(d){return '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';}
@@ -269,15 +271,30 @@ var p=$('pin').value;authed=false;
 if(p){var w=waitEvt(0,[2,3],4000);await cmd([5].concat(Array.from(new TextEncoder().encode(p))));
 try{var r=await w;authed=r.st==2;}catch(e){}
 try{localStorage.setItem('gpin',p);}catch(e){}}
-$('ov').style.display='none';setStat(1);$('st').innerText=authed?'เชื่อมต่อแล้ว (ปลดล็อกแล้ว)':'เชื่อมต่อแล้ว (ดูอย่างเดียว ใส่ PIN เพื่อสั่งอัพเดต)';
+$('ov').style.display='none';setStat(1);cmd([0x51]).catch(function(){});$('st').innerText=authed?'เชื่อมต่อแล้ว (ปลดล็อกแล้ว)':'เชื่อมต่อแล้ว (ดูอย่างเดียว ใส่ PIN เพื่อสั่งอัพเดต)';
 }catch(e){$('cs').innerText='เชื่อมต่อไม่สำเร็จ: '+(e.message||e);}}
 function onDisc(){setStat(0);ch={};authed=false;busy=0;$('ov').style.display='flex';$('cs').innerText='การเชื่อมต่อหลุด กดเชื่อมต่อใหม่';}
 function onLive(e){var v=e.target.value,u=function(o){return v.getUint16(o,true)},i8=function(o){return v.getInt8(o)};
 var o={c:v.getUint8(16)&1,ign:(v.getUint8(16)>>1)==127?null:(v.getUint8(16)>>1)-16,rpm:u(0),spd:u(2),tps:(u(4)/10).toFixed(1),ect:v.getInt16(6,true),bat:(u(8)/100).toFixed(1),inj:(u(10)/100).toFixed(2),o2:(u(12)/100).toFixed(2),afr:u(14)?(u(14)/10).toFixed(1):0,iat:v.getInt8(19),all:[]};LV=o;if(pf.src=='ecu')pfFeed(Date.now(),o.spd*(parseFloat($('pk').value)||1));pfDraw();showLive(o,1);}
+
+var CF=null;
+function cfgSet(id,v){if(!ch.cmd){return;}if(!need())return;cmd([0x50,id,v&255,v>>8]).catch(function(){});}
+function cfgRow(n,h){return '<div class="sr"><b>'+n+'</b><div class="sb">'+h+'</div></div>';}
+function cfgSeg(id,opts,val){return opts.map(function(o){return '<button class="'+(o[1]==val?'pri':'')+'" onclick="cfgSet('+id+','+o[1]+')">'+o[0]+'</button>';}).join('');}
+function cfgStep(id,val,txt,lo,hi,st){return '<button onclick="cfgSet('+id+','+Math.max(lo,val-st)+')">−</button><span class="sv">'+txt+'</span><button onclick="cfgSet('+id+','+Math.min(hi,val+st)+')">+</button>';}
+function cfgDraw(){var c=CF,e=$('sg');if(!c){e.innerHTML='<p class="note">ยังไม่ได้รับค่าจากบอร์ด</p>';return;}
+e.innerHTML=cfgRow('ภาษา / LANGUAGE',cfgSeg(1,[['ไทย',1],['ENGLISH',0]],c.lang))+
+cfgRow('ธีม',cfgSeg(2,[['1 BAR',1],['2 ARC',0]],c.theme))+
+cfgRow('รอบสูงสุด',cfgStep(3,c.rpm,c.rpm,9000,13000,500))+
+cfgRow('ความสว่าง',cfgStep(4,c.br,c.br*10+' %',1,10,1))+
+cfgRow('โหมดสีจอ',cfgSeg(5,[['0',0],['1',1],['2',2],['3',3]],c.col))+
+cfgRow('โหมดข้อมูล',cfgSeg(6,[['K-LINE',0],['DEMO',1]],c.demo))+
+cfgRow('เปิดหน้าบนจอ','<button onclick="cfgSet(7,3)">รหัสข้อผิดพลาด (DTC)</button><button onclick="cfgSet(7,6)">ปรับสี</button><button onclick="cfgSet(7,9)">ECM</button><button onclick="cfgSet(7,0)">หน้าหลัก</button>');}
 function onEvt(e){var v=e.target.value,t=v.getUint8(0),i;
 if(t==77){for(i=1;i<v.byteLength;i++)mapBuf.push(v.getUint8(i));
 if(mapBuf.length>=628){var b=mapBuf.slice(0,628),m=b[0],cr=(b[1]<<24)>>24,ck=(b[2]<<24)>>24,a=[cr,ck];mapBuf=[];mapBusy=0;
 for(i=3;i<628;i++)a.push(m?b[i]*5:b[i]);drawMap(m,a.join(','));}}
+else if(t==67){CF={lang:v.getUint8(1),theme:v.getUint8(2),rpm:v.getUint16(3,true),br:v.getUint8(5),col:v.getUint8(6),demo:v.getUint8(7)};cfgDraw();}
 else if(t==83){var k=v.getUint8(1),st=v.getUint8(2),n=v.getUint32(3,true);if(st==1&&k>0)ack=n;
 waiters.slice().forEach(function(w){if(w.k==k&&w.s.indexOf(st)>=0){waiters.splice(waiters.indexOf(w),1);w.r({st:st,n:n});}});}}
 async function readAll(){if(rdBusy)return;rdBusy=1;try{var v=await ch.all.readValue(),t=new TextDecoder().decode(v);if(cur!='all'){rdBusy=0;return;}showLive({all:JSON.parse(t)});}catch(e){}rdBusy=0;}
