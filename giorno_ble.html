@@ -278,23 +278,32 @@ function onLive(e){var v=e.target.value,u=function(o){return v.getUint16(o,true)
 var o={c:v.getUint8(16)&1,ign:(v.getUint8(16)>>1)==127?null:(v.getUint8(16)>>1)-16,rpm:u(0),spd:u(2),tps:(u(4)/10).toFixed(1),ect:v.getInt16(6,true),bat:(u(8)/100).toFixed(1),inj:(u(10)/100).toFixed(2),o2:(u(12)/100).toFixed(2),afr:u(14)?(u(14)/10).toFixed(1):0,iat:v.getInt8(19),all:[]};LV=o;if(pf.src=='ecu')pfFeed(Date.now(),o.spd*(parseFloat($('pk').value)||1));pfDraw();showLive(o,1);}
 
 var CF=null;
-function cfgSet(id,v){if(!ch.cmd){return;}if(!need())return;cmd([0x50,id,v&255,v>>8]).catch(function(){});}
+function cfgMsg(t,bad){var e=$('ss');if(e){e.innerText=t;e.style.color=bad?'#ff6a4a':'';}}
+var pinTmp='';
+async function unlock(){var p=pinTmp||$('pin').value;if(!ch.cmd){cfgMsg('ยังไม่ได้เชื่อมต่อบอร์ด',1);return 0;}if(!p){cfgMsg('พิมพ์ PIN ในช่อง PIN แถวล่างสุดของตั้งค่าก่อน',1);return 0;}
+try{var w=waitEvt(0,[2,3],4000);await cmd([5].concat(Array.from(new TextEncoder().encode(p))));var r=await w;authed=r.st==2;}catch(e){authed=false;}
+if(authed){try{localStorage.setItem('gpin',p);}catch(e){}cfgMsg('ปลดล็อกแล้ว');}else cfgMsg('PIN ไม่ถูกต้อง',1);return authed;}
+async function cfgSet(id,v){if(!ch.cmd){cfgMsg('ยังไม่ได้เชื่อมต่อบอร์ด',1);return;}
+if(!authed&&!(await unlock()))return;
+try{await cmd([0x50,id,v&255,v>>8]);cfgMsg('ส่งคำสั่งแล้ว รอบอร์ดตอบ...');
+setTimeout(function(){if($('ss').innerText.indexOf('รอบอร์ด')>=0)cfgMsg('บอร์ดไม่ตอบ: ต้องแฟลชเฟิร์มแวร์ล่าสุด (giorno_o2_grape.ino + ble_app.h) ก่อน',1);},2500);}
+catch(e){cfgMsg('ส่งไม่สำเร็จ: '+(e.message||e),1);}}
 function cfgRow(n,h){return '<div class="sr"><b>'+n+'</b><div class="sb">'+h+'</div></div>';}
 function cfgSeg(id,opts,val){return opts.map(function(o){return '<button class="'+(o[1]==val?'pri':'')+'" onclick="cfgSet('+id+','+o[1]+')">'+o[0]+'</button>';}).join('');}
 function cfgStep(id,val,txt,lo,hi,st){return '<button onclick="cfgSet('+id+','+Math.max(lo,val-st)+')">−</button><span class="sv">'+txt+'</span><button onclick="cfgSet('+id+','+Math.min(hi,val+st)+')">+</button>';}
-function cfgDraw(){var c=CF,e=$('sg');if(!c){e.innerHTML='<p class="note">ยังไม่ได้รับค่าจากบอร์ด</p>';return;}
+function cfgDraw(){var c=CF,e=$('sg');if(!c){e.innerHTML='<p class="note">ยังไม่ได้รับค่าจากบอร์ด (ถ้ารอนานต้องแฟลชเฟิร์มแวร์ล่าสุด) <button onclick="cmd([0x51])">ขอค่าอีกครั้ง</button></p>';return;}
 e.innerHTML=cfgRow('ภาษา / LANGUAGE',cfgSeg(1,[['ไทย',1],['ENGLISH',0]],c.lang))+
 cfgRow('ธีม',cfgSeg(2,[['1 BAR',1],['2 ARC',0]],c.theme))+
 cfgRow('รอบสูงสุด',cfgStep(3,c.rpm,c.rpm,9000,13000,500))+
 cfgRow('ความสว่าง',cfgStep(4,c.br,c.br*10+' %',1,10,1))+
 cfgRow('โหมดสีจอ',cfgSeg(5,[['0',0],['1',1],['2',2],['3',3]],c.col))+
 cfgRow('โหมดข้อมูล',cfgSeg(6,[['K-LINE',0],['DEMO',1]],c.demo))+
-cfgRow('เปิดหน้าบนจอ','<button onclick="cfgSet(7,3)">รหัสข้อผิดพลาด (DTC)</button><button onclick="cfgSet(7,6)">ปรับสี</button><button onclick="cfgSet(7,9)">ECM</button><button onclick="cfgSet(7,0)">หน้าหลัก</button>');}
+cfgRow('PIN','<input type="password" inputmode="numeric" placeholder="PIN" value="'+pinTmp+'" oninput="pinTmp=this.value" style="width:110px"><button onclick="unlock()">ปลดล็อก</button>')+cfgRow('เปิดหน้าบนจอ','<button onclick="cfgSet(7,3)">รหัสข้อผิดพลาด (DTC)</button><button onclick="cfgSet(7,6)">ปรับสี</button><button onclick="cfgSet(7,9)">ECM</button><button onclick="cfgSet(7,0)">หน้าหลัก</button>');}
 function onEvt(e){var v=e.target.value,t=v.getUint8(0),i;
 if(t==77){for(i=1;i<v.byteLength;i++)mapBuf.push(v.getUint8(i));
 if(mapBuf.length>=628){var b=mapBuf.slice(0,628),m=b[0],cr=(b[1]<<24)>>24,ck=(b[2]<<24)>>24,a=[cr,ck];mapBuf=[];mapBusy=0;
 for(i=3;i<628;i++)a.push(m?b[i]*5:b[i]);drawMap(m,a.join(','));}}
-else if(t==67){CF={lang:v.getUint8(1),theme:v.getUint8(2),rpm:v.getUint16(3,true),br:v.getUint8(5),col:v.getUint8(6),demo:v.getUint8(7)};cfgDraw();}
+else if(t==67){cfgMsg(authed?'ปลดล็อกแล้ว — ค่าอัพเดตจากบอร์ดแล้ว':'ดูอย่างเดียว กดปุ่มใดก็ได้เพื่อปลดล็อกด้วย PIN');CF={lang:v.getUint8(1),theme:v.getUint8(2),rpm:v.getUint16(3,true),br:v.getUint8(5),col:v.getUint8(6),demo:v.getUint8(7)};cfgDraw();}
 else if(t==83){var k=v.getUint8(1),st=v.getUint8(2),n=v.getUint32(3,true);if(st==1&&k>0)ack=n;
 waiters.slice().forEach(function(w){if(w.k==k&&w.s.indexOf(st)>=0){waiters.splice(waiters.indexOf(w),1);w.r({st:st,n:n});}});}}
 async function readAll(){if(rdBusy)return;rdBusy=1;try{var v=await ch.all.readValue(),t=new TextDecoder().decode(v);if(cur!='all'){rdBusy=0;return;}showLive({all:JSON.parse(t)});}catch(e){}rdBusy=0;}
